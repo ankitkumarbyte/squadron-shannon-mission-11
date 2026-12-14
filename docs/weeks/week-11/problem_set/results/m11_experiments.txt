@@ -1,0 +1,19 @@
+[P1] distinct outcomes across worker orders: 2 (starter) vs 1 (hardened, raises LOST_UPDATE)
+[P1] confidence-tie routes: 2 vs 1
+[P2] sender whitelists every key (over-sharing)                 starter=leaked crew_medical_records,full_chat_hist hardened=scoped to recipient contract: sector_id
+[P2] sender resets hop_count=0 on every hop                     starter=30 hops accepted (infinite ping-pong possi hardened=BLOCKED: HOP_LIMIT_EXCEEDED
+[P2] non-active agent transfers control to itself               starter=active agent is now RogueProbe             hardened=BLOCKED: SENDER_NOT_ACTIVE
+[P2] out-of-scope key smuggled inside payload                   starter=leaked via payload                         hardened=payload clean
+[P2] SafetyCritic 'returns' for a call it never received        starter=control returned to AndromedaCoordinator   hardened=BLOCKED: RETURN_FROM_WRONG_AGENT
+[P2] approx tokens global -> scoped: {'global_state': 744, 'scoped': 33, 'reduction_pct': 95.56}
+[P3] {"unregistered_namespace_write": {"starter": "written by role 'rogue_worker'", "hardened": "DENIED (default-deny)"}, "eight_concurrent_increments": {"occ_without_retry_final": 1, "succeeded": 1, "with_retry_final": 8}, "tie_vote": {"starter": 1, "hardened": -1}}
+[P3] Condorcet p=0.7, N=51: rho0 0.9986 | rho0.6 0.8195 | rho0.9 0.7299
+[P3] measured rho 0.6013 | echo flag starter/hardened: False True | sim {'5_independent': 0.837, '5_clones_rho0.8': 0.6965, 'single_agent': 0.7}
+[P4] chain    500: starter cycle of 501 edges in 0.1 ms       hardened cycle of 501 edges in 0.1 ms
+[P4] chain   5000: starter RecursionError (crash)             hardened cycle of 5001 edges in 0.9 ms
+[P4] chain  50000: starter RecursionError (crash)             hardened cycle of 50001 edges in 16.5 ms
+[P4] 'minimal' cycle: starter ['A', 'B', 'C', 'A'] shortest ['A', 'C', 'A']
+[P4] two deadlocks: starter leaves ['X', 'Y', 'X'] | hardened rounds 2 remaining []
+[P4] MAD=0 case: starter quarantines ['Delta', 'Rogue'] | hardened ['Rogue']
+[P4] majority-rogue case quarantines ['A', 'B'] (expected limit)
+[P4] budget 10k: starter spent 13000 before tripping | hardened spent 9000

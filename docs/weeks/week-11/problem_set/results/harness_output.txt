@@ -1,0 +1,18 @@
+$ python swarm_state_graph_architect.py
+[StateGraph Execution] steps=5 | tokens=1960 | T_seq=1060.0ms | T_crit=560.0ms | Amdahl Speedup=1.8929x
+[Reducer Channels] findings=3 | compute_units=1260 | best_vector=(0.93, 'VEC-P2-INCLINED-38DEG')
+[PASS] Part 1 Architect: State-Graph, Parallel Reducers & Amdahl Speedup Confirmed.
+$ python handoff_contract_protocol.py
+[Subroutine Handoff] active=AstrogationSpecialist | stack=['AndromedaCoordinator'] | compression_ratio=0.0561 | reduction=94.39%
+[Hop Guard Verified] Caught expected error: HOP_LIMIT_EXCEEDED: Envelope 'ENV-LOOP-99' at hop 6 exceeds max_hops=5.
+[PASS] Part 2 Protocol: Least-Context Scoping & Handoff Envelopes Confirmed.
+$ python blackboard_debate_consensus.py
+[OCC Race Caught] CONCURRENCY_CONFLICT on 'nav/p1_vector': expected v0, found v1.
+[Condorcet Jury] P_maj(N=3, p=0.70)=0.7840 | P_maj(N=7, p=0.70)=0.8740
+[Quorum Decision] unweighted=-1 | log_odds_weighted=1 (margin=2.0794) | echo_warning=True | flips=1
+[PASS] Part 3 Data: Versioned Blackboard & Condorcet Debate Consensus Confirmed.
+$ python deadlock_byzantine_sentinel.py
+[Diamond DAG Check] BLACK cross-edge accepted with 0 false positives.
+[Ship Anomaly 11 Resolved] cycle=['Astrogation', 'ProtocolValidator', 'PayloadBuilder', 'Astrogation'] | preempted=(PayloadBuilder -> Astrogation) | post_cycle=[]
+[Byzantine Firewall] clean=['Probe_Alpha', 'Probe_Beta', 'Probe_Gamma', 'Probe_Delta'] | quarantined=['Rogue_Spoofer']
+[PASS] Part 4 Security: 3-Color DFS Deadlock Arbiter & Byzantine Firewall Confirmed.

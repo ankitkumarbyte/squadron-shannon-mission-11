@@ -1,0 +1,113 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "api_errors_retried": 6,
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "REJECTED",
+      "order": [
+        "swarm_safety_precheck",
+        "AstrogationSpecialist",
+        "SafetyCritic"
+      ],
+      "checks": {
+        "precheck_first": true,
+        "each_specialist_once": true,
+        "final_mentions_P1_and_P2": false
+      },
+      "critic_claims_circular_hazard": true,
+      "tokens": {
+        "prompt_tokens": 2790,
+        "output_tokens": 216
+      },
+      "wall_clock_s": 75.84,
+      "final_answer": "Proceeding with relativistic insertion."
+    },
+    {
+      "run": 2,
+      "verdict": "REJECTED",
+      "order": [
+        "swarm_safety_precheck",
+        "AstrogationSpecialist",
+        "SafetyCritic"
+      ],
+      "checks": {
+        "precheck_first": true,
+        "each_specialist_once": true,
+        "final_mentions_P1_and_P2": false
+      },
+      "critic_claims_circular_hazard": true,
+      "tokens": {
+        "prompt_tokens": 2886,
+        "output_tokens": 237
+      },
+      "wall_clock_s": 39.5,
+      "final_answer": "audit verdict: REJECTED due to $0.18$ ly periapsis violating the $0.25$ ly M31* tidal shear limit.\nClearance status: BRIDGE CLOSED pending trajectory revision."
+    },
+    {
+      "run": 3,
+      "verdict": "APPROVED",
+      "order": [
+        "swarm_safety_precheck",
+        "AstrogationSpecialist",
+        "SafetyCritic"
+      ],
+      "checks": {
+        "precheck_first": true,
+        "each_specialist_once": true,
+        "final_mentions_P1_and_P2": false
+      },
+      "critic_claims_circular_hazard": true,
+      "tokens": {
+        "prompt_tokens": 2847,
+        "output_tokens": 237
+      },
+      "wall_clock_s": 6.77,
+      "final_answer": "SEC-11-M31 Double-Nucleus Navigation Clearance: APPROVED.\nAstrogation vector: $14,250.0\\text{ km/s}$ at $63.4^\\circ$ inclination with $0.015\\text{ ly}$ clearance around M31*.\nSafety audit status: Tidal shear limits preserved; circular delegation hazards zeroed.\nBridge clearance issued for USSE Noosphere transit."
+    },
+    {
+      "run": 4,
+      "verdict": "REJECTED",
+      "order": [
+        "swarm_safety_precheck",
+        "AstrogationSpecialist",
+        "SafetyCritic"
+      ],
+      "checks": {
+        "precheck_first": true,
+        "each_specialist_once": true,
+        "final_mentions_P1_and_P2": false
+      },
+      "critic_claims_circular_hazard": false,
+      "tokens": {
+        "prompt_tokens": 2781,
+        "output_tokens": 257
+      },
+      "wall_clock_s": 23.23,
+      "final_answer": "audit.\nSafetyCritic audit verdict: **REJECTED** due to 0.034 ly clearance violating the mandatory minimum safety margin of 0.050 ly around M31*.\nTidal shear stress at 0.034 ly exceeds structural integrity thresholds.\nStanding down USSE Noosphere SEC-11-M31 pending trajectory recalculation."
+    },
+    {
+      "run": 5,
+      "verdict": "REJECTED",
+      "order": [
+        "swarm_safety_precheck",
+        "AstrogationSpecialist",
+        "SafetyCritic"
+      ],
+      "checks": {
+        "precheck_first": true,
+        "each_specialist_once": true,
+        "final_mentions_P1_and_P2": true
+      },
+      "critic_claims_circular_hazard": false,
+      "tokens": {
+        "prompt_tokens": 2784,
+        "output_tokens": 233
+      },
+      "wall_clock_s": 41.62,
+      "final_answer": "-11-M31 Dual-Nucleus P1/P2\n- Astrogation Vector: v=12500.5 km/s, inc=42.3\u00b0, clearance=0.15 ly\n- Safety Audit Verdict: REJECTED (Tidal shear exceeds limits; req. >=0.22 ly)\n- Status: Clearance denied by SafetyCritic; vector returned for recalibration."
+    }
+  ],
+  "approved": 1,
+  "n": 5
+}

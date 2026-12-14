@@ -1,0 +1,318 @@
+{
+  "part1": {
+    "starter": {
+      "distinct_final_states_over_worker_orders": 2,
+      "orders_tried": 6,
+      "distinct_routes_on_confidence_tie": 2,
+      "unknown_route_error": "KeyError 'Typo_Node'"
+    },
+    "hardened": {
+      "distinct_final_states_over_worker_orders": 1,
+      "orders_tried": 6,
+      "raises": "LOST_UPDATE: 2 parallel workers after 'Coordinator' wrote different values to OVERWRITE channel 'status'. Declare a reducer (APPEND_LIST / M",
+      "distinct_routes_on_confidence_tie": 1,
+      "unknown_route_error": "\"UNKNOWN_ROUTE: router after 'A' returned 'Typo_Node'\""
+    },
+    "amdahl_sweep": [
+      {
+        "workers": 1,
+        "speedup": 1.0,
+        "limit_k_to_inf": null
+      },
+      {
+        "workers": 2,
+        "speedup": 1.4902,
+        "limit_k_to_inf": null
+      },
+      {
+        "workers": 3,
+        "speedup": 1.9804,
+        "limit_k_to_inf": null
+      },
+      {
+        "workers": 4,
+        "speedup": 2.4706,
+        "limit_k_to_inf": null
+      },
+      {
+        "workers": 6,
+        "speedup": 3.451,
+        "limit_k_to_inf": null
+      },
+      {
+        "workers": 8,
+        "speedup": 4.4314,
+        "limit_k_to_inf": null
+      },
+      {
+        "workers": 12,
+        "speedup": 6.3922,
+        "limit_k_to_inf": null
+      },
+      {
+        "workers": 16,
+        "speedup": 8.3529,
+        "limit_k_to_inf": null
+      }
+    ],
+    "amdahl_limit_note": "with T_coord = 260 ms, S(k) = (260 + 250k) / 510 grows linearly only because workers are free; the real limit is token/cost, not latency"
+  },
+  "part2": {
+    "attacks": [
+      {
+        "attack": "sender whitelists every key (over-sharing)",
+        "starter": "leaked crew_medical_records,full_chat_history,raw_sensor_dump",
+        "hardened": "scoped to recipient contract: sector_id"
+      },
+      {
+        "attack": "sender resets hop_count=0 on every hop",
+        "starter": "30 hops accepted (infinite ping-pong possible)",
+        "hardened": "BLOCKED: HOP_LIMIT_EXCEEDED"
+      },
+      {
+        "attack": "non-active agent transfers control to itself",
+        "starter": "active agent is now RogueProbe",
+        "hardened": "BLOCKED: SENDER_NOT_ACTIVE"
+      },
+      {
+        "attack": "out-of-scope key smuggled inside payload",
+        "starter": "leaked via payload",
+        "hardened": "payload clean"
+      },
+      {
+        "attack": "SafetyCritic 'returns' for a call it never received",
+        "starter": "control returned to AndromedaCoordinator",
+        "hardened": "BLOCKED: RETURN_FROM_WRONG_AGENT"
+      }
+    ],
+    "approx_tokens": {
+      "global_state": 744,
+      "scoped": 33,
+      "reduction_pct": 95.56
+    }
+  },
+  "part3": {
+    "unregistered_namespace_write": {
+      "starter": "written by role 'rogue_worker'",
+      "hardened": "DENIED (default-deny)"
+    },
+    "eight_concurrent_increments": {
+      "occ_without_retry_final": 1,
+      "succeeded": 1,
+      "with_retry_final": 8
+    },
+    "tie_vote": {
+      "starter": 1,
+      "hardened": -1
+    },
+    "condorcet_correlated_p0.7": {
+      "0.0": [
+        {
+          "N": 1,
+          "P_maj": 0.7
+        },
+        {
+          "N": 3,
+          "P_maj": 0.784
+        },
+        {
+          "N": 5,
+          "P_maj": 0.8369
+        },
+        {
+          "N": 7,
+          "P_maj": 0.874
+        },
+        {
+          "N": 11,
+          "P_maj": 0.9218
+        },
+        {
+          "N": 21,
+          "P_maj": 0.9736
+        },
+        {
+          "N": 51,
+          "P_maj": 0.9986
+        }
+      ],
+      "0.3": [
+        {
+          "N": 1,
+          "P_maj": 0.7
+        },
+        {
+          "N": 3,
+          "P_maj": 0.7588
+        },
+        {
+          "N": 5,
+          "P_maj": 0.7958
+        },
+        {
+          "N": 7,
+          "P_maj": 0.8218
+        },
+        {
+          "N": 11,
+          "P_maj": 0.8552
+        },
+        {
+          "N": 21,
+          "P_maj": 0.8915
+        },
+        {
+          "N": 51,
+          "P_maj": 0.909
+        }
+      ],
+      "0.6": [
+        {
+          "N": 1,
+          "P_maj": 0.7
+        },
+        {
+          "N": 3,
+          "P_maj": 0.7336
+        },
+        {
+          "N": 5,
+          "P_maj": 0.7548
+        },
+        {
+          "N": 7,
+          "P_maj": 0.7696
+        },
+        {
+          "N": 11,
+          "P_maj": 0.7887
+        },
+        {
+          "N": 21,
+          "P_maj": 0.8094
+        },
+        {
+          "N": 51,
+          "P_maj": 0.8195
+        }
+      ],
+      "0.9": [
+        {
+          "N": 1,
+          "P_maj": 0.7
+        },
+        {
+          "N": 3,
+          "P_maj": 0.7084
+        },
+        {
+          "N": 5,
+          "P_maj": 0.7137
+        },
+        {
+          "N": 7,
+          "P_maj": 0.7174
+        },
+        {
+          "N": 11,
+          "P_maj": 0.7222
+        },
+        {
+          "N": 21,
+          "P_maj": 0.7274
+        },
+        {
+          "N": 51,
+          "P_maj": 0.7299
+        }
+      ]
+    },
+    "measured_rho": {
+      "true_copy_prob": 0.8,
+      "estimated_error_correlation": 0.6013,
+      "starter_echo_flag_when_caller_passes_rho_0": false,
+      "hardened_echo_flag_from_history": true
+    },
+    "simulated_majority_accuracy_p0.7": {
+      "5_independent": 0.837,
+      "5_clones_rho0.8": 0.6965,
+      "single_agent": 0.7
+    }
+  },
+  "part4": {
+    "long_chain": [
+      {
+        "chain_length": 500,
+        "starter": "cycle of 501 edges in 0.1 ms",
+        "hardened": "cycle of 501 edges in 0.1 ms"
+      },
+      {
+        "chain_length": 5000,
+        "starter": "RecursionError (crash)",
+        "hardened": "cycle of 5001 edges in 0.9 ms"
+      },
+      {
+        "chain_length": 50000,
+        "starter": "RecursionError (crash)",
+        "hardened": "cycle of 50001 edges in 16.5 ms"
+      }
+    ],
+    "minimal_cycle": {
+      "starter_detect_cycle": [
+        "A",
+        "B",
+        "C",
+        "A"
+      ],
+      "true_shortest": [
+        "A",
+        "C",
+        "A"
+      ]
+    },
+    "two_deadlocks": {
+      "starter_post_cycle": [
+        "X",
+        "Y",
+        "X"
+      ],
+      "hardened_rounds": 2,
+      "hardened_remaining": []
+    },
+    "mad_zero": {
+      "readings": {
+        "Alpha": -301.2,
+        "Beta": -301.2,
+        "Gamma": -301.2,
+        "Delta": -301.0,
+        "Rogue": 999.0
+      },
+      "starter_quarantined": [
+        "Delta",
+        "Rogue"
+      ],
+      "hardened_quarantined": [
+        "Rogue"
+      ]
+    },
+    "majority_byzantine": {
+      "readings": {
+        "A": -301.0,
+        "B": -300.9,
+        "R1": 999.0,
+        "R2": 998.0,
+        "R3": 999.5
+      },
+      "hardened_quarantined": [
+        "A",
+        "B"
+      ],
+      "note": "3 of 5 rogue: the median itself is rogue -> honest probes are quarantined. MAD has a 50 % breakdown point; needs n >= 2f + 1 honest sensors."
+    },
+    "budget": {
+      "starter_spent_before_trip": 13000,
+      "hardened_spent": 9000,
+      "hardened_second_step_allowed": false
+    }
+  }
+}
